@@ -60,5 +60,21 @@ a.book:hover,a.book:focus-visible{transform:translateY(-3px);border-color:#2563e
   </a>
 </div>
 <p class="foot">폰에서는 카톡 미리보기 대신 크롬이나 사파리로 열면 가장 잘 보여요.<br>⏸ 멈춤 · ⏮ 처음부터 · 🐢 느리게 · 🔍 돋보기로 몇 번이고 다시 볼 수 있어요.<br>🔊 읽어 주기 버튼을 누르면 소리로 읽어 줘요.</p>
+<!-- playground-home v1 -->
+<script>
+(function () {
+  var app = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (!app) return;
+  var a = document.createElement('a');
+  a.href = 'https://dung2me.github.io/playground/';
+  a.textContent = '🏝️ 놀이터로';
+  a.setAttribute('aria-label', '놀이터 고르기로 돌아가기');
+  a.style.cssText = 'display:inline-block;align-self:flex-start;margin:0 0 14px;padding:8px 18px;' +
+    'border-radius:999px;background:#fff;color:#23324a;text-decoration:none;font-size:18px;' +
+    'box-shadow:0 4px 0 rgba(0,0,0,.1)';
+  document.body.insertBefore(a, document.body.firstChild);
+})();
+</script>
 </body>
 </html>
