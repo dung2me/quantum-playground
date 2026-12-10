@@ -3351,5 +3351,27 @@ Promise.race([document.fonts?.load?.("78px Jua", allText) || Promise.resolve(), 
   window.__tts = { cover: t => cover(norm(t), clips), stop, clips: clips.size, audio };
 })();
 </script>
+<!-- playground-home v2 -->
+<script>
+(function () {
+  var app = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (!app || document.getElementById('pgHome')) return;
+  var b = document.querySelector('a[href="./"]'), a;
+  if (b) { a = b.cloneNode(false); a.style.marginLeft = '8px'; }
+  else {
+    a = document.createElement('a');
+    a.style.cssText = 'display:inline-block;align-self:flex-start;margin:0 0 14px;padding:8px 18px;' +
+      'border-radius:999px;background:#fff;color:#23324a;text-decoration:none;font-size:18px;' +
+      'box-shadow:0 4px 0 rgba(0,0,0,.1)';
+  }
+  a.id = 'pgHome';
+  a.href = 'https://dung2me.github.io/playground/';
+  a.textContent = b ? '🏝️ 놀이터로' : '🚪 책장 나가기';
+  a.setAttribute('aria-label', '놀이터 고르기로 돌아가기');
+  if (b) b.parentNode.insertBefore(a, b.nextSibling);
+  else document.body.insertBefore(a, document.body.firstChild);
+})();
+</script>
 </body>
 </html>
