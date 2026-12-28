@@ -7,7 +7,7 @@ Live: https://dung2me.github.io/quantum-playground/
 ## Use it
 
 - Open the site on a phone or tablet. No install, no account, no sign-in; progress stays in the browser (localStorage).
-- Every page is one HTML file. Copy it and change the lessons. Online, the books load the Jua font from Google Fonts; offline they fall back to a system font.
+- Every book is one HTML file. Copy it and change the lessons. Books 3 and 4 also use short films (`film-blackhole.mp4`, `duck-waves.mp4`); keep those files next to the book. Online, the books load the Jua font from Google Fonts; offline they fall back to a system font.
 
 ## Made with
 
