@@ -3286,13 +3286,15 @@ function startPhase(ph) {
   const box = document.createElement('div'), v = document.createElement('video'), skip = document.createElement('button'), again = document.createElement('button');
   box.id = 'filmBox'; box.style.cssText = 'position:absolute;inset:0;z-index:4;background:#23324a;display:none'; v.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block'; v.playsInline = true; v.preload = 'none';
   const css = 'position:absolute;z-index:5;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:16px;cursor:pointer;background:#ffffffe6;color:#23324a;box-shadow:0 2px 8px #23324a33;';
-  skip.textContent = '3D로 보기 ▶'; skip.style.cssText = css + 'right:12px;top:12px'; again.style.cssText = css + 'right:12px;bottom:12px;display:none'; box.append(v, skip); stage.append(box, again);
+  skip.textContent = '3D로 보기 ▶'; skip.style.cssText = css + 'right:12px;top:12px'; again.style.cssText = css + 'right:12px;bottom:62px;display:none'; box.append(v, skip); stage.append(box, again);
   for (const L of LESSONS) if (FM[L.scene]) { if (typeof L.adult === 'string') L.adult += ' ' + FM[L.scene].note; else if (L.adult) L.adult.core += ' ' + FM[L.scene].note; }
   const bad = new Set(); const now = () => { const f = FM[LESSONS[cur].scene]; return f && mode === 'watch' && phase === f.at ? f : null; };
   const run = () => { tPlay = 0; setPlaying(true); };
   const hide = () => { box.style.display = 'none'; again.style.display = 'none'; v.pause(); };
+  const fit = () => { const r = stage.getBoundingClientRect(), wide = innerWidth >= 900 && r.height > r.width * 1.1; box.style.position = wide ? 'fixed' : 'absolute'; box.style.inset = wide ? 'auto' : '0'; box.style.zIndex = wide ? 50 : 4; skip.style.top = wide ? 'auto' : '12px'; skip.style.bottom = wide ? '12px' : 'auto'; if (wide) { const w = innerWidth - 32, h = Math.round(w * 9 / 16); Object.assign(box.style, { left: '16px', width: w + 'px', height: h + 'px', top: Math.max(16, Math.round((innerHeight - h) * .38)) + 'px', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 0 0 100vmax #23324a99' }); } else Object.assign(box.style, { width: '', height: '', borderRadius: '', boxShadow: '', overflow: '' }); };
+  addEventListener('resize', () => { if (box.style.display !== 'none') fit(); });
   const close = () => { if (box.style.display === 'none') return; hide(); const f = now(); if (f) { run(); again.textContent = f.name; again.style.display = bad.has(f.src) ? 'none' : ''; } };
-  const open = () => { const f = now(); if (!f || bad.has(f.src)) return; again.style.display = 'none'; box.style.display = ''; setPlaying(false); v.setAttribute('aria-label', f.say); if (v.getAttribute('src') !== f.src) v.src = f.src; else v.currentTime = 0; v.muted = false; v.play().catch(() => { if (box.style.display === 'none') return; v.muted = true; v.play().catch(close); }); };
+  const open = () => { const f = now(); if (!f || bad.has(f.src)) return; again.style.display = 'none'; box.style.display = ''; fit(); setPlaying(false); v.setAttribute('aria-label', f.say); if (v.getAttribute('src') !== f.src) v.src = f.src; else v.currentTime = 0; v.muted = false; v.play().catch(() => { if (box.style.display === 'none') return; v.muted = true; v.play().catch(close); }); };
   v.onended = close; skip.onclick = close; again.onclick = open; v.onerror = () => { bad.add(v.getAttribute('src')); close(); again.style.display = 'none'; };
   const sp = startPhase; startPhase = ph => { sp(ph); hide(); open(); };
 }
